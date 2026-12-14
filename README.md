@@ -115,10 +115,5 @@ Contributions, suggestions, and improvements are welcome!
 4. Push the branch.
 5. Open a Pull Request.
 
-## 📄 License
-
-No license has been specified yet. Add a `LICENSE` file if you intend to distribute the project under specific open-source terms.
-
----
 
 ⭐ If you find this project useful, consider giving the repository a star!
