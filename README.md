@@ -15,6 +15,8 @@ The chatbot uses **fuzzy string matching** and **intent-based response handling*
 - 🎯 **Intent-Based Responses** – Identify user intents and retrieve suitable responses from JSON data.
 - 🖼️ **User & Bot Avatars** – Display separate avatars for a more engaging chat experience.
 - 📜 **Scrollable Chat Window** – Navigate through previous messages.
+- 💡 **Suggested Questions** – Start with one click.
+- 🧹 **Clear Chat** – Remove all messages and start again.
 - ⌨️ **Quick Message Sending** – Send messages using the Enter key or Send button.
 
 ## 🛠️ Technologies Used
@@ -23,7 +25,7 @@ The chatbot uses **fuzzy string matching** and **intent-based response handling*
 |---|---|
 | Python | Core application development |
 | Tkinter | Desktop graphical user interface |
-| FuzzyWuzzy | Approximate string matching |
+| RapidFuzz | Approximate string matching |
 | JSON | Intent and response data storage |
 | Pillow (PIL) | Image loading and handling |
 
@@ -32,9 +34,13 @@ The chatbot uses **fuzzy string matching** and **intent-based response handling*
 ```text
 Dialogue-Based-Desktop-Program/
 ├── assets/                 # User and chatbot avatar images
-├── index.py                # Main application entry point
+├── tests/                  # Automated tests for question matching
+├── .github/workflows/      # GitHub Actions test workflow
+├── index.py                # Main application entry point and UI
+├── matcher.py              # Question matching logic
 ├── intents.json            # Predefined intents and responses
 ├── requirements.txt        # Python dependencies
+├── requirements-dev.txt    # Dependencies for running the tests
 └── README.md
 ```
 
@@ -74,7 +80,7 @@ pip install -r requirements.txt
 Alternatively, install the required packages manually:
 
 ```bash
-pip install fuzzywuzzy pillow
+pip install rapidfuzz pillow
 ```
 
 Tkinter is included with many standard Python installations. On some Linux distributions, it may need to be installed separately.
@@ -84,6 +90,15 @@ Tkinter is included with many standard Python installations. On some Linux distr
 ```bash
 python index.py
 ```
+
+## 🧪 Testing
+
+```bash
+pip install -r requirements-dev.txt
+python -m pytest
+```
+
+GitHub Actions runs the same tests on every pull request and on every push to `main`.
 
 ## 🧩 How It Works
 

@@ -3,7 +3,10 @@
         {
             "tag": "computer program",
             "patterns": [
-                "What is computer program?"
+                "What is computer program?",
+                "What is a program?",
+                "Define computer program",
+                "What does a computer program do?"
             ],
             "responses": [
                 "A computer program is just a set of instructions that tells a computer what to do."
@@ -12,7 +15,10 @@
         {
             "tag": "programming",
             "patterns": [
-                "What is programming?"
+                "What is programming?",
+                "Explain programming",
+                "What is coding?",
+                "What does programming mean?"
             ],
             "responses": [
                 "Programming is the preparation of a sequence of instructions (a program) for a given problem (algorithm) that details exactly how a computer must proceed to solve a problem."
@@ -21,7 +27,10 @@
         {
             "tag": "Variable",
             "patterns": [
-                "What is a variable in programming?"
+                "What is a variable in programming?",
+                "What is a variable?",
+                "What are variables used for?",
+                "How do I declare a variable?"
             ],
             "responses": [
                 "Variables are fundamental elements in programming. A variable is essentially a container that stores data, and its value can be changed during the execution of a program."
@@ -30,7 +39,10 @@
         {
             "tag": "data types",
             "patterns": [
-                "What are data types?"
+                "What are data types?",
+                "Explain data types",
+                "What is a data type?",
+                "Why do we use data types?"
             ],
             "responses": [
                 "Data types are the types of values that variables can store. Every data type comes with associated properties, which are essential to know which mathematical, relational, or logical operations can be performed."
@@ -39,7 +51,14 @@
         {
             "tag": "generations of programming languages",
             "patterns": [
-                "What are the different generations of programming languages?"
+                "What are the different generations of programming languages?",
+                "Generations of programming languages",
+                "Programming language generations",
+                "1GL",
+                "2GL",
+                "3GL",
+                "4GL",
+                "5GL"
             ],
             "responses": [
                 "1. First Generation (1GL) – Machine language (binary code)\n 2. Second Generation (2GL) – Assembly language (uses mnemonics)\n 3. Third Generation (3GL) – High-level languages (C, Java, Python)\n 4. Fourth Generation (4GL) – Domain-specific languages (SQL, MATLAB).\n 5. Fifth Generation (5GL) – AI and logical reasoning languages (Prolog, Lisp)."
@@ -48,7 +67,10 @@
         {
             "tag": "basic data types",
             "patterns": [
-                "What are the basic data types in programming?"
+                "What are the basic data types in programming?",
+                "Basic data types",
+                "Primitive data types",
+                "Examples of data types in programming basics"
             ],
             "responses": [
                 "Integer (int) – Whole numbers (e.g., 10, -5).\n Float (float/double) – Decimal numbers (e.g., 3.14, -2.5).\n Character (char) – Single letter (e.g., ‘A’, ‘z’).\n Boolean (bool) – True or false.\n String – Sequence of characters (e.g., “Hello”)."
@@ -57,10 +79,473 @@
         {
             "tag": "algorithm",
             "patterns": [
-                "What is an algorithm?"
+                "What is an algorithm?",
+                "Define algorithm",
+                "Explain algorithms",
+                "What is an algorithm used for?"
             ],
             "responses": [
                 "An algorithm is a finite sequence of well-defined steps or instructions that solve a problem or perform a task. It provides a clear path from the input to the output."
+            ]
+        },
+        {
+            "tag": "greeting",
+            "patterns": [
+                "Hi",
+                "Hello",
+                "Hey",
+                "Hi there",
+                "Good morning",
+                "Good afternoon",
+                "Good evening"
+            ],
+            "responses": [
+                "Hello! Ask me anything about programming basics.",
+                "Hi! What would you like to learn today?"
+            ]
+        },
+        {
+            "tag": "how are you",
+            "patterns": [
+                "How are you?",
+                "How are you doing?",
+                "How is it going?"
+            ],
+            "responses": [
+                "I'm doing well, thank you! Which programming topic can I help with?"
+            ]
+        },
+        {
+            "tag": "thanks",
+            "patterns": [
+                "Thanks",
+                "Thank you",
+                "Thank you so much",
+                "Thanks a lot"
+            ],
+            "responses": [
+                "You're welcome!",
+                "Happy to help! Ask me another question any time."
+            ]
+        },
+        {
+            "tag": "goodbye",
+            "patterns": [
+                "Bye",
+                "Goodbye",
+                "See you later",
+                "Bye bye"
+            ],
+            "responses": [
+                "Goodbye! Happy coding!",
+                "See you later! Keep practising."
+            ]
+        },
+        {
+            "tag": "help",
+            "patterns": [
+                "Help",
+                "What can you do?",
+                "What can I ask you?",
+                "Which topics do you know?"
+            ],
+            "responses": [
+                "I can explain programming basics. Try asking about variables, data types, loops, conditions, functions, arrays, recursion, OOP, databases or Git."
+            ]
+        },
+        {
+            "tag": "programming language",
+            "patterns": [
+                "What is a programming language?",
+                "Define programming language",
+                "Explain programming languages"
+            ],
+            "responses": [
+                "A programming language is a formal language used to write instructions for a computer. Python, Java, C++ and JavaScript are examples."
+            ]
+        },
+        {
+            "tag": "loop",
+            "patterns": [
+                "What is a loop?",
+                "Explain loops",
+                "What are loops used for?",
+                "What is iteration?"
+            ],
+            "responses": [
+                "A loop repeats a block of code while a condition is true, or once for each item in a collection.\nExample in Python:\nfor i in range(3):\n    print(i)\nThis prints 0, 1 and 2."
+            ]
+        },
+        {
+            "tag": "for and while loops",
+            "patterns": [
+                "What is a for loop?",
+                "What is a while loop?",
+                "Difference between for loop and while loop",
+                "For loop vs while loop"
+            ],
+            "responses": [
+                "Use a for loop when you know what you are looping over, such as a list or a range. Use a while loop when you want to repeat until a condition becomes false."
+            ]
+        },
+        {
+            "tag": "infinite loop",
+            "patterns": [
+                "What is an infinite loop?",
+                "Explain infinite loops",
+                "Endless loop"
+            ],
+            "responses": [
+                "An infinite loop never ends because its condition never becomes false. For example, while True: runs until a break statement or until the program is stopped."
+            ]
+        },
+        {
+            "tag": "condition",
+            "patterns": [
+                "What is a condition?",
+                "What is an if statement?",
+                "What is an if else statement?",
+                "Explain conditional statements",
+                "What are conditionals?"
+            ],
+            "responses": [
+                "A conditional statement runs different code depending on whether a condition is true or false.\nExample in Python:\nif age >= 18:\n    print(\"Adult\")\nelse:\n    print(\"Minor\")"
+            ]
+        },
+        {
+            "tag": "operators",
+            "patterns": [
+                "What is an operator?",
+                "What are operators in programming?",
+                "Types of operators"
+            ],
+            "responses": [
+                "Operators perform actions on values. Common types are arithmetic (+, -, *, /), comparison (==, !=, <, >) and logical (and, or, not)."
+            ]
+        },
+        {
+            "tag": "function",
+            "patterns": [
+                "What is a function?",
+                "What is a function in programming?",
+                "Explain functions",
+                "Why do we use functions?",
+                "How do I define a function?"
+            ],
+            "responses": [
+                "A function is a named block of code that does one task. You can call it whenever you need it, which avoids repeating code.\nExample in Python:\ndef add(a, b):\n    return a + b"
+            ]
+        },
+        {
+            "tag": "parameters and arguments",
+            "patterns": [
+                "What is a parameter?",
+                "What is an argument?",
+                "Difference between parameter and argument",
+                "Parameters vs arguments"
+            ],
+            "responses": [
+                "A parameter is the name listed in a function's definition. An argument is the actual value passed when the function is called. In def greet(name), name is a parameter. In greet(\"Sam\"), \"Sam\" is an argument."
+            ]
+        },
+        {
+            "tag": "recursion",
+            "patterns": [
+                "What is recursion?",
+                "Explain recursion",
+                "What is a recursive function?"
+            ],
+            "responses": [
+                "Recursion is when a function calls itself to solve a smaller version of the same problem. It needs a base case that stops the calls.\nExample in Python:\ndef factorial(n):\n    return 1 if n <= 1 else n * factorial(n - 1)"
+            ]
+        },
+        {
+            "tag": "array",
+            "patterns": [
+                "What is an array?",
+                "Explain arrays",
+                "What are arrays used for?",
+                "How do I use an array?"
+            ],
+            "responses": [
+                "An array stores multiple values under one name, and each value is reached by its index. In most languages the first index is 0. In many languages all the values must have the same type."
+            ]
+        },
+        {
+            "tag": "list",
+            "patterns": [
+                "What is a list?",
+                "What is a list in Python?",
+                "Explain Python lists"
+            ],
+            "responses": [
+                "A Python list is an ordered collection that can grow, shrink and hold values of different types.\nExample:\ncolors = [\"red\", \"green\"]\ncolors.append(\"blue\")"
+            ]
+        },
+        {
+            "tag": "string",
+            "patterns": [
+                "What is a string?",
+                "Explain strings",
+                "What is a string in programming?"
+            ],
+            "responses": [
+                "A string is a sequence of characters used to store text, such as \"Hello\". Most languages let you join strings, measure their length and search inside them."
+            ]
+        },
+        {
+            "tag": "object oriented programming",
+            "patterns": [
+                "What is OOP?",
+                "What is object oriented programming?",
+                "Explain object oriented programming",
+                "Principles of OOP",
+                "Four pillars of OOP"
+            ],
+            "responses": [
+                "Object-oriented programming (OOP) organises code into objects that combine data and behaviour. Its four main principles are encapsulation, abstraction, inheritance and polymorphism."
+            ]
+        },
+        {
+            "tag": "class and object",
+            "patterns": [
+                "What is a class?",
+                "What is an object?",
+                "Difference between class and object",
+                "Class vs object"
+            ],
+            "responses": [
+                "A class is a blueprint that describes data and behaviour. An object is an instance created from that class. For example, Car is a class, and your own car is an object."
+            ]
+        },
+        {
+            "tag": "inheritance",
+            "patterns": [
+                "What is inheritance?",
+                "Explain inheritance",
+                "Inheritance in OOP"
+            ],
+            "responses": [
+                "Inheritance lets a class reuse the data and behaviour of another class. For example, Dog and Cat can both inherit from Animal."
+            ]
+        },
+        {
+            "tag": "polymorphism",
+            "patterns": [
+                "What is polymorphism?",
+                "Explain polymorphism",
+                "Polymorphism in OOP"
+            ],
+            "responses": [
+                "Polymorphism lets different classes respond to the same method call in their own way. For example, speak() can bark for a Dog and meow for a Cat."
+            ]
+        },
+        {
+            "tag": "encapsulation",
+            "patterns": [
+                "What is encapsulation?",
+                "Explain encapsulation",
+                "Encapsulation in OOP"
+            ],
+            "responses": [
+                "Encapsulation keeps data and the methods that use it together in a class, and limits direct access to that data from outside."
+            ]
+        },
+        {
+            "tag": "abstraction",
+            "patterns": [
+                "What is abstraction?",
+                "Explain abstraction",
+                "Abstraction in OOP"
+            ],
+            "responses": [
+                "Abstraction hides complex details and shows only what the user needs. You can drive a car without knowing how its engine works."
+            ]
+        },
+        {
+            "tag": "data structure",
+            "patterns": [
+                "What is a data structure?",
+                "Explain data structures",
+                "Types of data structures"
+            ],
+            "responses": [
+                "A data structure is a way of organising data so it can be used efficiently. Examples are arrays, linked lists, stacks, queues, trees and hash tables."
+            ]
+        },
+        {
+            "tag": "stack and queue",
+            "patterns": [
+                "What is a stack?",
+                "What is a queue?",
+                "Difference between stack and queue",
+                "Stack vs queue"
+            ],
+            "responses": [
+                "A stack is last in, first out, like a pile of plates. A queue is first in, first out, like a line of people."
+            ]
+        },
+        {
+            "tag": "compiler and interpreter",
+            "patterns": [
+                "What is a compiler?",
+                "What is an interpreter?",
+                "Difference between compiler and interpreter",
+                "Compiler vs interpreter"
+            ],
+            "responses": [
+                "A compiler translates a whole program into another form, often machine code, before it runs. An interpreter runs the program's instructions directly. Some languages, such as Java and Python, use both steps."
+            ]
+        },
+        {
+            "tag": "debugging",
+            "patterns": [
+                "What is debugging?",
+                "What is a bug?",
+                "How do I debug my code?",
+                "Explain debugging"
+            ],
+            "responses": [
+                "Debugging is finding and fixing errors in a program. Read the error message, reproduce the problem, then check values step by step with print statements or a debugger."
+            ]
+        },
+        {
+            "tag": "types of errors",
+            "patterns": [
+                "What is a syntax error?",
+                "What is a runtime error?",
+                "What is a logic error?",
+                "Types of errors in programming"
+            ],
+            "responses": [
+                "A syntax error breaks the language's rules. A runtime error happens while the program is running, such as dividing by zero. A logic error lets the program run but gives the wrong result."
+            ]
+        },
+        {
+            "tag": "comments",
+            "patterns": [
+                "What is a comment in programming?",
+                "What are code comments?",
+                "How do I write a comment?"
+            ],
+            "responses": [
+                "A comment is a note in the code that the computer ignores. Python uses #, while Java, C++ and JavaScript use // for single-line comments."
+            ]
+        },
+        {
+            "tag": "pseudocode and flowchart",
+            "patterns": [
+                "What is pseudocode?",
+                "What is a flowchart?",
+                "Difference between pseudocode and flowchart"
+            ],
+            "responses": [
+                "Pseudocode describes a program's steps in plain language. A flowchart shows the same steps as a diagram. Both help you plan before you write code."
+            ]
+        },
+        {
+            "tag": "python",
+            "patterns": [
+                "What is Python?",
+                "Explain Python",
+                "What is Python used for?",
+                "Python programming language"
+            ],
+            "responses": [
+                "Python is a high-level language known for its readable syntax. It is widely used for web development, data analysis, automation and AI."
+            ]
+        },
+        {
+            "tag": "java",
+            "patterns": [
+                "What is Java?",
+                "Explain Java",
+                "What is Java used for?",
+                "Java programming language"
+            ],
+            "responses": [
+                "Java is an object-oriented language that runs on the Java Virtual Machine (JVM), so the same program can run on many systems. It is widely used for backend systems and Android apps."
+            ]
+        },
+        {
+            "tag": "javascript",
+            "patterns": [
+                "What is JavaScript?",
+                "Explain JavaScript",
+                "What is JavaScript used for?",
+                "JavaScript programming language"
+            ],
+            "responses": [
+                "JavaScript is the main programming language of the web. It makes pages interactive, and it can also run on servers with Node.js."
+            ]
+        },
+        {
+            "tag": "html and css",
+            "patterns": [
+                "What is HTML?",
+                "What is CSS?",
+                "Difference between HTML and CSS",
+                "HTML and CSS"
+            ],
+            "responses": [
+                "HTML defines the structure and content of a web page. CSS controls how it looks, such as colours, fonts and layout."
+            ]
+        },
+        {
+            "tag": "database",
+            "patterns": [
+                "What is a database?",
+                "Explain databases",
+                "What is a database used for?"
+            ],
+            "responses": [
+                "A database is an organised collection of data that programs can store, search and update. MySQL, PostgreSQL and MongoDB are examples."
+            ]
+        },
+        {
+            "tag": "sql",
+            "patterns": [
+                "What is SQL?",
+                "Explain SQL",
+                "What is SQL used for?"
+            ],
+            "responses": [
+                "SQL is a language for working with relational databases.\nExample:\nSELECT name FROM students WHERE age > 18;"
+            ]
+        },
+        {
+            "tag": "api",
+            "patterns": [
+                "What is an API?",
+                "Explain APIs",
+                "What is an API used for?"
+            ],
+            "responses": [
+                "An API (Application Programming Interface) is a set of rules that lets one program use another. For example, a weather app gets its data from a weather API."
+            ]
+        },
+        {
+            "tag": "git",
+            "patterns": [
+                "What is Git?",
+                "Explain Git",
+                "What is Git used for?",
+                "What is version control?"
+            ],
+            "responses": [
+                "Git is a version control system. It records changes to your code so you can review history, undo mistakes and work with other people."
+            ]
+        },
+        {
+            "tag": "frontend and backend",
+            "patterns": [
+                "What is frontend?",
+                "What is backend?",
+                "Difference between frontend and backend",
+                "What is full stack development?"
+            ],
+            "responses": [
+                "The frontend is the part of an app that users see and use. The backend handles data, logic and security on the server. A full-stack developer works on both."
             ]
         }
     ]
