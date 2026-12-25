@@ -1,26 +1,18 @@
 import tkinter as tk
-from tkinter import scrolledtext
-import random
-import json
-import re
 from pathlib import Path
-from PIL import Image, ImageTk  
-from fuzzywuzzy import fuzz, process 
+from PIL import Image, ImageTk
+
+from matcher import IntentMatcher, load_intents
 
 BASE_DIR = Path(__file__).resolve().parent
-MATCH_CUTOFF = 70
-FALLBACK_RESPONSE = "Sorry, I don't understand. Please ask another question."
+SUGGESTED_QUESTIONS = ["What is a loop?", "What is OOP?", "What is an array?"]
 
-# Words that appear in most questions and say nothing about the topic.
-COMMON_WORDS = {
-    "a", "about", "an", "are", "can", "define", "describe", "different", "do",
-    "does", "explain", "how", "i", "in", "is", "me", "mean", "of", "please",
-    "tell", "the", "to", "what", "whats", "you",
-}
+matcher = IntentMatcher(load_intents())
 
 root = tk.Tk()
 root.title("Programming Tutor")
 root.geometry("400x500")
+root.minsize(360, 400)
 root.configure(bg="#ffffff")
 
 user_img = Image.open(BASE_DIR / "assets" / "user.png").resize((30, 30))
@@ -34,7 +26,10 @@ top_frame.pack(fill="x")
 top_frame.pack_propagate(False)
 
 title_label = tk.Label(top_frame, text="Hi. How can I help you?", font=("Arial", 12), fg="white", bg="#7b1fa2")
-title_label.pack(pady=10)
+title_label.pack(side="left", padx=15)
+
+clear_button = tk.Button(top_frame, text="Clear chat", font=("Arial", 9), bg="#4a0072", fg="white")
+clear_button.pack(side="right", padx=10)
 
 chat_frame = tk.Frame(root, bg="#ffffff")
 chat_frame.pack(fill="both", expand=True, padx=10, pady=5)
@@ -53,38 +48,15 @@ scrollbar.pack(side="right", fill="y")
 bottom_frame = tk.Frame(root, bg="#7b1fa2", height=50)
 bottom_frame.pack(fill="x", side="bottom")
 
+suggestion_frame = tk.Frame(root, bg="#ffffff")
+suggestion_frame.pack(fill="x", side="bottom", padx=10, pady=(0, 5))
+
 entry = tk.Entry(bottom_frame, font=("Arial", 12), width=30, bg="#e0e0e0")
 entry.pack(side="left", padx=10, pady=10, expand=True, fill="x")
 
 send_button = tk.Button(bottom_frame, text="Send", font=("Arial", 12), bg="#4a0072", fg="white", padx=10)
-send_button.pack(side="right", padx=10, pady=10)
-
-with open(BASE_DIR / 'intents.json', 'r', encoding='utf-8') as f:
-    intents = json.load(f)
-
-def extract_keywords(text):
-    words = re.findall(r"\w+", text.lower().replace("'", ""))
-    keywords = [word for word in words if word not in COMMON_WORDS]
-    # "programming" only matters when it is the topic itself.
-    topic_words = [word for word in keywords if word != "programming"]
-    return " ".join(topic_words or keywords)
-
-keyword_intents = {
-    extract_keywords(pattern): intent
-    for intent in intents['intents']
-    for pattern in intent['patterns']
-}
-
-def get_response(sentence):
-    keywords = extract_keywords(sentence)
-    if not keywords:
-        return FALLBACK_RESPONSE
-    match = process.extractOne(
-        keywords, keyword_intents.keys(), scorer=fuzz.token_sort_ratio, score_cutoff=MATCH_CUTOFF
-    )
-    if match is None:
-        return FALLBACK_RESPONSE
-    return random.choice(keyword_intents[match[0]]['responses'])
+# Packed before the entry so a narrow window shrinks the entry, not the button.
+send_button.pack(side="right", padx=10, pady=10, before=entry)
 
 message_labels = []
 
@@ -98,6 +70,31 @@ def resize_chat(event):
         label.config(wraplength=message_wraplength())
 
 canvas.bind("<Configure>", resize_chat)
+
+def scroll_chat(units):
+    # Do nothing while every message already fits in the window.
+    if canvas.yview() != (0.0, 1.0):
+        canvas.yview_scroll(units, "units")
+
+# Windows and macOS send <MouseWheel>. Older Tk versions on Linux send Button-4 and Button-5.
+root.bind("<MouseWheel>", lambda event: scroll_chat(-1 if event.delta > 0 else 1))
+root.bind("<Button-4>", lambda event: scroll_chat(-1))
+root.bind("<Button-5>", lambda event: scroll_chat(1))
+
+def clear_chat():
+    for message in scrollable_frame.winfo_children():
+        message.destroy()
+    message_labels.clear()
+    canvas.update_idletasks()
+    # An emptied frame keeps its old height, so shrink it to reset the scrollbar.
+    scrollable_frame.configure(height=1)
+    canvas.yview_moveto(0)
+    entry.focus_set()
+
+def ask_suggestion(question):
+    entry.delete(0, tk.END)
+    entry.insert(0, question)
+    respond()
 
 def respond():
     sentence = entry.get().strip()
@@ -113,7 +110,7 @@ def respond():
     user_label.pack(side="right")
     message_labels.append(user_label)
 
-    response = get_response(sentence)
+    response = matcher.get_response(sentence)
     
     bot_frame = tk.Frame(scrollable_frame, bg="#ffffff")
     bot_frame.pack(anchor="w", pady=2, padx=5)
@@ -128,7 +125,15 @@ def respond():
     canvas.yview_moveto(1)
 
 
+for column, question in enumerate(SUGGESTED_QUESTIONS):
+    suggestion_frame.columnconfigure(column, weight=1, uniform="suggestions")
+    tk.Button(
+        suggestion_frame, text=question, font=("Arial", 9), fg="#4a0072", bg="#f3e5f5",
+        command=lambda question=question: ask_suggestion(question),
+    ).grid(row=0, column=column, sticky="ew", padx=2)
+
 send_button.config(command=respond)
+clear_button.config(command=clear_chat)
 entry.bind("<Return>", lambda event: respond())
 root.mainloop()
 
