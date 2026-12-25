@@ -30,24 +30,21 @@ The chatbot uses **fuzzy string matching** and **intent-based response handling*
 ## 📁 Project Structure
 
 ```text
-Programming-Tutor-Chatbot/
+Dialogue-Based-Desktop-Program/
 ├── assets/                 # User and chatbot avatar images
-├── data/
-│   └── intents.json        # Predefined intents and responses
-├── main.py                 # Main application entry point
+├── index.py                # Main application entry point
+├── intents.json            # Predefined intents and responses
 ├── requirements.txt        # Python dependencies
 └── README.md
 ```
-
-*Update this structure to reflect the actual filenames and folders in your repository.*
 
 ## ⚙️ Installation & Setup
 
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/your-username/Programming-Tutor-Chatbot.git
-cd Programming-Tutor-Chatbot
+git clone https://github.com/thisari-hettiarachchi/Dialogue-Based-Desktop-Program.git
+cd Dialogue-Based-Desktop-Program
 ```
 
 ### 2. Create a Virtual Environment (Recommended)
@@ -85,7 +82,7 @@ Tkinter is included with many standard Python installations. On some Linux distr
 ### 4. Run the Application
 
 ```bash
-python main.py
+python index.py
 ```
 
 ## 🧩 How It Works
